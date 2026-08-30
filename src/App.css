@@ -1,5 +1,5 @@
 /* =========================================================
-   Figma screen wrapper
+   GLOBAL SCREEN / 1920 × 1080 Figma canvas
    ========================================================= */
 
 .screen-wrapper {
@@ -16,11 +16,6 @@
 
   background: #191919;
 }
-
-/* =========================================================
-   Figma canvas: 1920 × 1080
-   The entire canvas is scaled proportionally from App.tsx.
-   ========================================================= */
 
 .screen {
   position: relative;
@@ -39,9 +34,9 @@
   transform-origin: center center;
 }
 
+
 /* =========================================================
-   Figma: Group 82
-   TCS Emp. ID
+   SCREEN 1 — EMPLOYEE DETAILS
    ========================================================= */
 
 .employee-id {
@@ -56,12 +51,8 @@
   z-index: 2;
 }
 
-/* =========================================================
-   Figma labels
-   ========================================================= */
-
 .employee-id label,
-.designation label {
+.designation > label {
   display: block;
 
   margin: 0;
@@ -74,11 +65,6 @@
   font-size: 24px;
   line-height: 30px;
 }
-
-/* =========================================================
-   Figma: Rectangle 148
-   Employee ID input
-   ========================================================= */
 
 .employee-id input {
   position: absolute;
@@ -98,7 +84,7 @@
   border: 1px solid #d9d9d9;
   border-radius: 7px;
 
-  color: #222222;
+  color: #323232;
 
   font-family: 'Mulish', sans-serif;
   font-style: normal;
@@ -118,9 +104,9 @@
   border-color: #aaaaaa;
 }
 
+
 /* =========================================================
-   Figma: Component 63
-   Designation
+   SCREEN 1 — DESIGNATION
    ========================================================= */
 
 .designation {
@@ -134,11 +120,6 @@
 
   z-index: 2;
 }
-
-/* =========================================================
-   Figma: Rectangle 148
-   Designation field
-   ========================================================= */
 
 .designation-select {
   position: absolute;
@@ -159,10 +140,6 @@
   z-index: 10;
 }
 
-/* =========================================================
-   Custom dropdown trigger
-   ========================================================= */
-
 .designation-trigger {
   position: relative;
 
@@ -182,10 +159,6 @@
 
   text-align: left;
 }
-
-/* =========================================================
-   "Choose from options" / selected value
-   ========================================================= */
 
 .designation-value {
   position: absolute;
@@ -209,12 +182,12 @@
 }
 
 .designation-value.selected {
-  color: #222222;
+  color: #323232;
 }
 
+
 /* =========================================================
-   Search icon
-   Figma: Vector
+   SCREEN 1 — SEARCH ICON
    ========================================================= */
 
 .search-icon {
@@ -257,9 +230,9 @@
   border-radius: 1px;
 }
 
+
 /* =========================================================
-   Dropdown chevron
-   Figma: Vector
+   SCREEN 1 — CHEVRON
    ========================================================= */
 
 .chevron {
@@ -274,7 +247,9 @@
   border-right: 2px solid #aaaaaa;
   border-bottom: 2px solid #aaaaaa;
 
-  transform: translateY(-70%) rotate(45deg);
+  transform:
+    translateY(-70%)
+    rotate(45deg);
 
   transition: transform 120ms ease;
 
@@ -284,11 +259,14 @@
 }
 
 .chevron.open {
-  transform: translateY(-30%) rotate(225deg);
+  transform:
+    translateY(-30%)
+    rotate(225deg);
 }
 
+
 /* =========================================================
-   Custom dropdown menu
+   SCREEN 1 — DESIGNATION MENU
    ========================================================= */
 
 .designation-menu {
@@ -310,10 +288,6 @@
 
   z-index: 20;
 }
-
-/* =========================================================
-   Dropdown options
-   ========================================================= */
 
 .designation-option {
   display: block;
@@ -340,29 +314,16 @@
   cursor: pointer;
 }
 
-.designation-option:hover {
-  background: #f5f5f5;
-}
-
+.designation-option:hover,
 .designation-option.selected {
   background: #f5f5f5;
 }
 
+
 /* =========================================================
-   Accessibility / keyboard focus
+   SCREEN 1 — CONFIRM BUTTON
    ========================================================= */
 
-.designation-trigger:focus-visible,
-.designation-option:focus-visible,
-.employee-id input:focus-visible {
-  outline: 2px solid #888888;
-  outline-offset: 2px;
-}
-
-.confirm-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
 .confirm-button {
   position: absolute;
 
@@ -389,21 +350,43 @@
 
   cursor: pointer;
 
-  z-index: 3;
-
   overflow: hidden;
+
+  z-index: 3;
 }
 
 .confirm-button::before {
   content: '';
 
   position: absolute;
+
   inset: 3px;
 
   background: #ebb456;
+
   border-radius: 12px;
 
   z-index: 0;
+}
+
+.confirm-button::after {
+  content: '';
+
+  position: absolute;
+
+  width: 90px;
+  height: 100%;
+
+  left: -58px;
+  top: 0;
+
+  background: rgba(244, 235, 152, 0.6);
+
+  filter: blur(2.5px);
+
+  transform: skewX(-18deg);
+
+  pointer-events: none;
 }
 
 .confirm-button span {
@@ -411,9 +394,19 @@
   z-index: 2;
 }
 
+.confirm-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.confirm-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
 /* =========================================================
-   Screen 2: Fortune Cookie Inspector
-   Figma canvas: 1920 × 1080
+   SCREEN 2 — FORTUNE COOKIE INSPECTOR
    ========================================================= */
 
 .inspector-card {
@@ -426,10 +419,6 @@
 
   background: #191919;
 }
-
-/* =========================================================
-   Figma: Rectangle 54
-   ========================================================= */
 
 .inspector-card::before {
   content: '';
@@ -454,10 +443,6 @@
   border-radius: 40px;
 }
 
-/* =========================================================
-   Figma: FCI
-   ========================================================= */
-
 .inspector-title {
   position: absolute;
 
@@ -471,18 +456,19 @@
 
   color: #323232;
 
-  font-family: 'STIX Two Text', Georgia, serif;
+  font-family:
+    'STIX Two Text',
+    Georgia,
+    serif;
+
   font-style: italic;
   font-weight: 500;
+
   font-size: 40px;
   line-height: 50px;
 
   z-index: 1;
 }
-
-/* =========================================================
-   Figma: Paragraphs
-   ========================================================= */
 
 .inspector-text {
   position: absolute;
@@ -496,10 +482,13 @@
   color: #1e1e1e;
 
   font-family: 'Mulish', sans-serif;
+
   font-style: normal;
   font-weight: 500;
+
   font-size: 32px;
   line-height: 150%;
+
   letter-spacing: -0.011em;
 
   z-index: 1;
@@ -513,11 +502,6 @@
   left: 276px;
   top: 351.58px;
 }
-
-/* =========================================================
-   Figma: Rectangle 59
-   Next button
-   ========================================================= */
 
 .next-button {
   position: absolute;
@@ -538,8 +522,10 @@
   color: #ffffff;
 
   font-family: 'Mulish', sans-serif;
+
   font-style: normal;
   font-weight: 600;
+
   font-size: 32px;
   line-height: 40px;
 
@@ -560,6 +546,8 @@
   background: #ebb456;
 
   border-radius: 12px;
+
+  z-index: 0;
 }
 
 .next-button::after {
@@ -591,11 +579,1326 @@
   filter: brightness(1.03);
 }
 
-.next-button:active {
+.next-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   SCREEN 3 — JOB APPLICATION
+   ========================================================= */
+
+.job-application-card {
+  position: relative;
+
+  width: 1920px;
+  height: 1080px;
+
+  box-sizing: border-box;
+
+  background: #191919;
+}
+
+.job-application-card::before {
+  content: '';
+
+  position: absolute;
+
+  width: 1605px;
+  height: 950px;
+
+  left: 158px;
+  top: 72px;
+
+  box-sizing: border-box;
+
+  background: #fffdf5;
+
+  border: 10px solid #df9f31;
+
+  box-shadow:
+    0px 5px 15px 5px rgba(0, 0, 0, 0.15);
+
+  border-radius: 40px;
+}
+
+.job-title {
+  position: absolute;
+
+  width: 267px;
+  height: 50px;
+
+  left: 275px;
+  top: 138px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family:
+    'STIX Two Text',
+    Georgia,
+    serif;
+
+  font-style: italic;
+  font-weight: 500;
+
+  font-size: 40px;
+  line-height: 50px;
+
+  z-index: 1;
+}
+
+.job-description {
+  position: absolute;
+
+  width: 590px;
+  height: 30px;
+
+  left: 275px;
+  top: 232.28px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 500;
+
+  font-size: 24px;
+  line-height: 30px;
+
+  z-index: 1;
+}
+
+.job-field-label {
+  display: block;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 24px;
+  line-height: 30px;
+}
+
+
+/* =========================================================
+   SCREEN 3 — AGE
+   ========================================================= */
+
+.age-field {
+  position: absolute;
+
+  left: 275px;
+  top: 301.56px;
+
+  width: 400px;
+
+  z-index: 2;
+}
+
+.age-options {
+  position: relative;
+
+  width: 400px;
+  height: 77px;
+
+  margin-top: 17.44px;
+}
+
+.age-option {
+  position: absolute;
+
+  width: 180px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+
+  cursor: pointer;
+}
+
+.age-option-0 {
+  left: 0;
+  top: 0;
+}
+
+.age-option-1 {
+  left: 200px;
+  top: 0;
+}
+
+.age-option-2 {
+  left: 0;
+  top: 49.82px;
+}
+
+.age-option-3 {
+  left: 200px;
+  top: 49.82px;
+}
+
+.age-option input {
+  position: absolute;
+
+  opacity: 0;
+
+  width: 1px;
+  height: 1px;
+}
+
+.custom-radio {
+  width: 27px;
+  height: 27px;
+
+  box-sizing: border-box;
+
+  border: 3px solid #aaaaaa;
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+
+.age-option input:checked + .custom-radio {
+  border-color: #845a12;
+}
+
+.age-option input:checked + .custom-radio::after {
+  content: '';
+
+  display: block;
+
+  width: 13px;
+  height: 13px;
+
+  margin: 4px;
+
+  border-radius: 50%;
+
+  background: #845a12;
+}
+
+.age-label {
+  margin-left: 14.2px;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 500;
+
+  font-size: 20px;
+  line-height: 25px;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SCREEN 3 — REGION
+   ========================================================= */
+
+.region-field {
+  position: absolute;
+
+  left: 723.7px;
+  top: 301.56px;
+
+  width: 346.53px;
+
+  z-index: 50;
+}
+
+.job-dropdown {
+  position: absolute;
+
+  left: 0;
+  top: 39.52px;
+
+  width: 346.53px;
+  height: 57.74px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #845a12;
+  border-radius: 7px;
+}
+
+.region-dropdown {
+  z-index: 30;
+}
+
+.job-dropdown-trigger {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+.job-dropdown-value {
+  position: absolute;
+
+  left: 51.07px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 20px;
+  line-height: 25px;
+
+  white-space: nowrap;
+}
+
+.job-dropdown-value.placeholder {
+  color: #aaaaaa;
+}
+
+.job-dropdown-value.selected {
+  color: #323232;
+}
+
+.job-search-icon {
+  position: absolute;
+
+  left: 11px;
+  top: 50%;
+
+  width: 16px;
+  height: 16px;
+
+  box-sizing: border-box;
+
+  border: 2px solid #aaaaaa;
+  border-radius: 50%;
+
+  transform: translateY(-60%);
+
+  pointer-events: none;
+}
+
+.job-search-icon::after {
+  content: '';
+
+  position: absolute;
+
+  width: 7px;
+  height: 2px;
+
+  right: -5px;
+  bottom: -3px;
+
+  background: #aaaaaa;
+
+  transform: rotate(45deg);
+
+  transform-origin: left center;
+
+  border-radius: 1px;
+}
+
+.job-chevron {
+  position: absolute;
+
+  right: 17px;
+  top: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  border-right: 2px solid #aaaaaa;
+  border-bottom: 2px solid #aaaaaa;
+
+  transform:
+    translateY(-70%)
+    rotate(45deg);
+
+  transition: transform 120ms ease;
+
+  pointer-events: none;
+}
+
+.job-chevron.open {
+  transform:
+    translateY(-30%)
+    rotate(225deg);
+}
+
+.region-menu {
+  position: absolute;
+
+  left: 9.23px;
+  top: 79.39px;
+
+  width: 327.39px;
+  height: 284.37px;
+
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #845a12;
+  border-radius: 5px;
+
+  overflow: hidden;
+
+  z-index: 100;
+}
+
+.region-option {
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+  height: 49px;
+
+  box-sizing: border-box;
+
+  padding: 0 0 0 45px;
+
+  border: none;
+  border-bottom: 1px solid #aaaaaa;
+
+  background: #ffffff;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 20px;
+  line-height: 25px;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.region-option:last-child {
+  border-bottom: none;
+}
+
+.region-option:hover,
+.region-option.selected {
+  background: #f5f5f5;
+}
+
+
+/* =========================================================
+   SCREEN 3 — INTERESTS
+   ========================================================= */
+
+.interests-field {
+  position: absolute;
+
+  left: 275px;
+  top: 470.93px;
+
+  width: 795.23px;
+
+  z-index: 4;
+}
+
+.interest-control {
+  position: relative;
+
+  width: 795.23px;
+}
+
+.interest-trigger-wrapper {
+  position: relative;
+
+  width: 795.23px;
+  height: 57.74px;
+
+  margin-top: 12.78px;
+}
+
+.interest-trigger {
+  width: 795.23px;
+  height: 57.74px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #845a12;
+  border-radius: 7px;
+}
+
+.selected-interest-tags {
+  position: absolute;
+
+  left: 51.5px;
+  right: 55px;
+  top: 0;
+
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  overflow: hidden;
+}
+
+.selected-interest-tag {
+  display: inline-flex;
+
+  align-items: center;
+
+  height: 34px;
+
+  padding: 0 9px;
+
+  box-sizing: border-box;
+
+  background: #e6a12d;
+
+  border-radius: 5px;
+
+  color: #ffffff;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.remove-interest {
+  width: 24px;
+  height: 24px;
+
+  margin-left: 4px;
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  line-height: 20px;
+
+  cursor: pointer;
+}
+
+.add-more-text {
+  color: #8e8e8e;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-size: 20px;
+  font-weight: 500;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SCREEN 3 — INTEREST SELECTION PANEL
+   ========================================================= */
+
+.interest-selection-panel {
+  position: absolute;
+
+  left: 0;
+  top: 57.74px;
+
+  width: 795.23px;
+
+  box-sizing: border-box;
+
+  padding: 7px 20px 8px;
+
+  background: #ffffff;
+
+  border: 1px solid #845a12;
+  border-radius: 0 0 7px 7px;
+
+  z-index: 20;
+}
+
+.interest-choice {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  height: 37.72px;
+
+  padding: 0 10px;
+
+  border: none;
+
+  background: #ffffff;
+
+  color: #5a5a5a;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-size: 20px;
+  font-weight: 600;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.interest-choice:hover,
+.interest-choice.selected {
+  background: #f1f1f1;
+}
+
+.interest-choice-action {
+  color: #845a12;
+
+  font-size: 20px;
+}
+
+
+/* =========================================================
+   SCREEN 3 — RELATED INTERESTS
+   ========================================================= */
+
+.related-panel {
+  position: absolute;
+
+  left: 0;
+  top: 74.53px;
+
+  width: 795.23px;
+  min-height: 130px;
+
+  box-sizing: border-box;
+
+  padding: 10px 20px 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #845a12;
+  border-radius: 7px;
+
+  z-index: 15;
+}
+
+.related-title {
+  height: 30px;
+
+  color: #5a5a5a;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 25px;
+}
+
+.related-options {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 3px;
+}
+
+.related-option {
+  display: inline-flex;
+
+  align-items: center;
+
+  height: 35px;
+
+  padding: 0 10px;
+
+  border: 1px solid #d9a14c;
+  border-radius: 5px;
+
+  background: #fffdf5;
+
+  color: #845a12;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-size: 18px;
+  font-weight: 500;
+
+  cursor: pointer;
+}
+
+.related-option span + span {
+  margin-left: 5px;
+}
+
+.related-option:hover {
+  background: #fff5df;
+}
+
+
+/* =========================================================
+   SCREEN 3 / SCREEN 4 — FCI LOGO
+   ========================================================= */
+
+.fci-logo {
+  position: absolute;
+
+  width: 476.39px;
+  height: 476.39px;
+
+  left: 1171.66px;
+  top: 229.83px;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   SCREEN 3 — NEXT BUTTON
+   ========================================================= */
+
+.job-next-button {
+  position: absolute;
+
+  width: 285px;
+  height: 92px;
+
+  left: 1392px;
+  top: 857px;
+
+  box-sizing: border-box;
+
+  background: #ebebeb;
+
+  border: 4px solid #d3d3d3;
+  border-radius: 15px;
+
+  color: #aaaaaa;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 32px;
+  line-height: 40px;
+
+  cursor: not-allowed;
+
+  z-index: 2;
+}
+
+.job-next-button.enabled {
+  background: #c67e02;
+
+  border-color: #df9f31;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+.job-next-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+
+/* =========================================================
+   SCREEN 4 — DOMAIN SELECTION
+   ========================================================= */
+
+.domain-selection-card {
+  position: relative;
+
+  width: 1920px;
+  height: 1080px;
+
+  box-sizing: border-box;
+
+  background: #191919;
+}
+
+
+/* =========================================================
+   SCREEN 4 — MAIN CARD
+   Figma: Rectangle 54
+   ========================================================= */
+
+.domain-selection-card::before {
+  content: '';
+
+  position: absolute;
+
+  width: 1605px;
+  height: 950px;
+
+  left: 158px;
+  top: 72px;
+
+  box-sizing: border-box;
+
+  background: #fffdf5;
+
+  border: 10px solid #df9f31;
+
+  box-shadow:
+    0px 5px 15px 5px rgba(0, 0, 0, 0.15);
+
+  border-radius: 40px;
+}
+
+
+/* =========================================================
+   SCREEN 4 — TITLE
+   ========================================================= */
+
+.domain-title {
+  position: absolute;
+
+  width: 420px;
+  height: 50px;
+
+  left: 275px;
+  top: 138px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family:
+    'STIX Two Text',
+    Georgia,
+    serif;
+
+  font-style: italic;
+  font-weight: 500;
+
+  font-size: 40px;
+  line-height: 50px;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   SCREEN 4 — DESCRIPTION
+   ========================================================= */
+
+.domain-description {
+  position: absolute;
+
+  width: 827px;
+  height: 30px;
+
+  left: 275px;
+  top: 264.52px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 24px;
+  line-height: 30px;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   SCREEN 4 — WEBSITE OPTIONS CONTAINER
+   ========================================================= */
+
+.domain-options-container {
+  position: absolute;
+
+  width: 795.23px;
+  height: 180.21px;
+
+  left: 275px;
+  top: 311.59px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #845a12;
+  border-radius: 7px;
+
+  z-index: 2;
+}
+
+
+/* =========================================================
+   SCREEN 4 — DOMAIN BUTTON BASE
+   ========================================================= */
+
+.domain-option {
+  position: absolute;
+
+  box-sizing: border-box;
+
+  height: 34.45px;
+
+  padding: 0;
+
+  border: 1px solid #df9f31;
+  border-radius: 6px;
+
+  background: #fffdf5;
+
+  color: #845a12;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 500;
+
+  font-size: 20px;
+  line-height: 25px;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SCREEN 4 — SELECTED DOMAIN
+   ========================================================= */
+
+.domain-option.selected {
+  background: #df9f31;
+
+  border-color: #df9f31;
+
+  color: #ffffff;
+}
+
+
+/* =========================================================
+   SCREEN 4 — DOMAIN POSITIONS
+   ========================================================= */
+
+/* Row 1 */
+
+.domain-option:nth-child(1) {
+  left: 14.52px;
+  top: 20.71px;
+  width: 144.37px;
+}
+
+.domain-option:nth-child(2) {
+  left: 177.99px;
+  top: 20.71px;
+  width: 147.76px;
+}
+
+.domain-option:nth-child(3) {
+  left: 344.11px;
+  top: 20.71px;
+  width: 141.44px;
+}
+
+.domain-option:nth-child(4) {
+  left: 507.02px;
+  top: 20.71px;
+  width: 121.15px;
+}
+
+.domain-option:nth-child(5) {
+  left: 646.58px;
+  top: 20.71px;
+  width: 136.23px;
+}
+
+
+/* Row 2 */
+
+.domain-option:nth-child(6) {
+  left: 14.52px;
+  top: 71.56px;
+  width: 172.24px;
+}
+
+.domain-option:nth-child(7) {
+  left: 199.11px;
+  top: 71.56px;
+  width: 141.44px;
+}
+
+.domain-option:nth-child(8) {
+  left: 352.89px;
+  top: 71.56px;
+  width: 181.58px;
+}
+
+.domain-option:nth-child(9) {
+  left: 553.77px;
+  top: 71.56px;
+  width: 142.23px;
+}
+
+
+/* Row 3 */
+
+.domain-option:nth-child(10) {
+  left: 14.52px;
+  top: 122.41px;
+  width: 131.22px;
+}
+
+.domain-option:nth-child(11) {
+  left: 177.30px;
+  top: 122.41px;
+  width: 149.51px;
+}
+
+.domain-option:nth-child(12) {
+  left: 333.39px;
+  top: 122.41px;
+  width: 97.71px;
+}
+
+.domain-option:nth-child(13) {
+  left: 450.17px;
+  top: 122.41px;
+  width: 84.35px;
+}
+
+.domain-option:nth-child(14) {
+  left: 553.59px;
+  top: 122.41px;
+  width: 101.43px;
+}
+
+
+/* =========================================================
+   SCREEN 4 — DOMAIN FOCUS
+   ========================================================= */
+
+.domain-option:focus-visible {
+  outline: 2px solid #845a12;
+  outline-offset: 2px;
+}
+
+
+/* =========================================================
+   SCREEN 4 — NEXT BUTTON
+   ========================================================= */
+
+.domain-next-button {
+  position: absolute;
+
+  width: 285px;
+  height: 92px;
+
+  left: 1392px;
+  top: 857px;
+
+  box-sizing: border-box;
+
+  background: #ebebeb;
+
+  border: 4px solid #d3d3d3;
+  border-radius: 15px;
+
+  color: #aaaaaa;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 32px;
+  line-height: 40px;
+
+  cursor: not-allowed;
+
+  z-index: 2;
+}
+
+.domain-next-button.enabled {
+  background: #c67e02;
+
+  border-color: #df9f31;
+
+  color: #ffffff;
+
+  cursor: pointer;
+}
+
+.domain-next-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   SCREEN 5 — THANK YOU
+   Figma canvas: 1920 × 1080
+   ========================================================= */
+
+.thank-you-card {
+  position: relative;
+
+  width: 1920px;
+  height: 1080px;
+
+  box-sizing: border-box;
+
+  background: #191919;
+}
+
+/* =========================================================
+   Figma: Rectangle 54
+   ========================================================= */
+
+.thank-you-card::before {
+  content: '';
+
+  position: absolute;
+
+  width: 1605px;
+  height: 950px;
+
+  left: 158px;
+  top: 72px;
+
+  box-sizing: border-box;
+
+  background: #fffdf5;
+
+  border: 10px solid #df9f31;
+
+  box-shadow:
+    0px 5px 15px 5px rgba(0, 0, 0, 0.15);
+
+  border-radius: 40px;
+}
+
+/* =========================================================
+   Figma: Vector
+   Success icon
+   ========================================================= */
+
+.success-icon {
+  position: absolute;
+
+  width: 133.46px;
+  height: 133.46px;
+
+  left: calc(50% - 133.46px / 2);
+  top: 202.5px;
+
+  z-index: 1;
+}
+
+.success-icon svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+
+/* =========================================================
+   Figma: Thank you !
+   ========================================================= */
+
+.thank-you-title {
+  position: absolute;
+
+  width: 205px;
+  height: 50px;
+
+  left: calc(50% - 205px / 2);
+  top: 437.56px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family:
+    'STIX Two Text',
+    Georgia,
+    serif;
+
+  font-style: italic;
+  font-weight: 500;
+
+  font-size: 40px;
+  line-height: 50px;
+
+  text-align: center;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   Figma: completion message
+   ========================================================= */
+
+.thank-you-text {
+  position: absolute;
+
+  width: 786.9px;
+  height: 119.39px;
+
+  left: calc(50% - 786.9px / 2);
+  top: 503.16px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 24px;
+  line-height: 30px;
+
+  text-align: center;
+
+  z-index: 1;
+}
+
+
+/* =========================================================
+   Figma: Rectangle 59
+   ========================================================= */
+
+.thank-you-next-button {
+  position: absolute;
+
+  width: 285px;
+  height: 92px;
+
+  left: calc(50% - 285px / 2);
+  top: 664.87px;
+
+  box-sizing: border-box;
+
+  background: #c67e02;
+
+  border: 3px solid #df9f31;
+  border-radius: 15px;
+
+  color: #ffffff;
+
+  font-family: 'Mulish', sans-serif;
+
+  font-style: normal;
+  font-weight: 600;
+
+  font-size: 32px;
+  line-height: 40px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  z-index: 1;
+}
+
+.thank-you-next-button::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 3px;
+
+  background: #ebb456;
+
+  border-radius: 12px;
+
+  z-index: 0;
+}
+
+.thank-you-next-button::after {
+  content: '';
+
+  position: absolute;
+
+  width: 90px;
+  height: 100%;
+
+  left: -58px;
+  top: 0;
+
+  background: rgba(244, 235, 152, 0.6);
+
+  filter: blur(2.5px);
+
+  transform: skewX(-18deg);
+
+  pointer-events: none;
+}
+
+.thank-you-next-button span {
+  position: relative;
+  z-index: 2;
+}
+
+.thank-you-next-button:hover {
+  filter: brightness(1.03);
+}
+
+.thank-you-next-button:active {
   transform: translateY(1px);
 }
 
-.next-button:focus-visible {
+.thank-you-next-button:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
