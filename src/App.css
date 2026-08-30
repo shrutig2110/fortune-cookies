@@ -1,184 +1,601 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* =========================================================
+   Figma screen wrapper
+   ========================================================= */
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
+.screen-wrapper {
   position: relative;
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+  width: 100vw;
+  height: 100vh;
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-  .framework,
-  .vite {
-    position: absolute;
-  }
+  overflow: hidden;
 
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  background: #191919;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+/* =========================================================
+   Figma canvas: 1920 × 1080
+   The entire canvas is scaled proportionally from App.tsx.
+   ========================================================= */
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.screen {
+  position: relative;
+
+  width: 1920px;
+  height: 1080px;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background: #191919;
+
+  font-family: 'Mulish', sans-serif;
+
+  transform-origin: center center;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
+/* =========================================================
+   Figma: Group 82
+   TCS Emp. ID
+   ========================================================= */
+
+.employee-id {
+  position: absolute;
+
+  width: 181.77px;
+  height: 99.44px;
+
+  left: 562.39px;
+  top: 321.88px;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   Figma labels
+   ========================================================= */
+
+.employee-id label,
+.designation label {
+  display: block;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+}
+
+/* =========================================================
+   Figma: Rectangle 148
+   Employee ID input
+   ========================================================= */
+
+.employee-id input {
+  position: absolute;
+
+  box-sizing: border-box;
+
+  width: 181.77px;
+  height: 57.74px;
+
+  left: 0;
+  top: 41.69px;
+
+  padding: 0 18.24px;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d9d9;
+  border-radius: 7px;
+
+  color: #222222;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+
+  outline: none;
+}
+
+.employee-id input::placeholder {
+  color: #aaaaaa;
+  opacity: 1;
+}
+
+.employee-id input:focus {
+  border-color: #aaaaaa;
+}
+
+/* =========================================================
+   Figma: Component 63
+   Designation
+   ========================================================= */
+
+.designation {
+  position: absolute;
+
+  width: 795.23px;
+  height: 99.44px;
+
+  left: 562.39px;
+  top: 490.28px;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   Figma: Rectangle 148
+   Designation field
+   ========================================================= */
+
+.designation-select {
+  position: absolute;
+
+  left: 0;
+  top: 41.69px;
+
+  width: 795.23px;
+  height: 57.75px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d9d9;
+  border-radius: 7px;
+
+  z-index: 10;
+}
+
+/* =========================================================
+   Custom dropdown trigger
+   ========================================================= */
+
+.designation-trigger {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: #ffffff;
+
+  font: inherit;
+
+  cursor: pointer;
+
+  text-align: left;
+}
+
+/* =========================================================
+   "Choose from options" / selected value
+   ========================================================= */
+
+.designation-value {
+  position: absolute;
+
+  left: 6.48%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+
+  white-space: nowrap;
+}
+
+.designation-value.placeholder {
+  color: #aaaaaa;
+}
+
+.designation-value.selected {
+  color: #222222;
+}
+
+/* =========================================================
+   Search icon
+   Figma: Vector
+   ========================================================= */
+
+.search-icon {
+  position: absolute;
+
+  left: 18px;
+  top: 50%;
+
+  width: 16px;
+  height: 16px;
+
+  box-sizing: border-box;
+
+  border: 2px solid #aaaaaa;
+  border-radius: 50%;
+
+  transform: translateY(-60%);
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.search-icon::after {
+  content: '';
+
+  position: absolute;
+
+  width: 7px;
+  height: 2px;
+
+  right: -5px;
+  bottom: -3px;
+
+  background: #aaaaaa;
+
+  transform: rotate(45deg);
+  transform-origin: left center;
+
+  border-radius: 1px;
+}
+
+/* =========================================================
+   Dropdown chevron
+   Figma: Vector
+   ========================================================= */
+
+.chevron {
+  position: absolute;
+
+  right: 19px;
+  top: 50%;
+
+  width: 12px;
+  height: 12px;
+
+  border-right: 2px solid #aaaaaa;
+  border-bottom: 2px solid #aaaaaa;
+
+  transform: translateY(-70%) rotate(45deg);
+
+  transition: transform 120ms ease;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.chevron.open {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+/* =========================================================
+   Custom dropdown menu
+   ========================================================= */
+
+.designation-menu {
+  position: absolute;
+
+  left: -1px;
+  top: 56.75px;
+
+  width: 795.23px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #d9d9d9;
+  border-top: none;
+
+  overflow: hidden;
+
+  z-index: 20;
+}
+
+/* =========================================================
+   Dropdown options
+   ========================================================= */
+
+.designation-option {
+  display: block;
+
+  width: 100%;
+  height: 57px;
+
+  padding: 0 0 0 51.5px;
+
+  border: none;
+
+  background: #ffffff;
+
+  color: #222222;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 30px;
+
   text-align: left;
 
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  cursor: pointer;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.designation-option:hover {
+  background: #f5f5f5;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.designation-option.selected {
+  background: #f5f5f5;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+/* =========================================================
+   Accessibility / keyboard focus
+   ========================================================= */
+
+.designation-trigger:focus-visible,
+.designation-option:focus-visible,
+.employee-id input:focus-visible {
+  outline: 2px solid #888888;
+  outline-offset: 2px;
 }
 
-.ticks {
+.confirm-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.confirm-button {
+  position: absolute;
+
+  width: 285px;
+  height: 92px;
+
+  left: 1392px;
+  top: 857px;
+
+  box-sizing: border-box;
+
+  background: #c67e02;
+
+  border: 3px solid #df9f31;
+  border-radius: 15px;
+
+  color: #ffffff;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+
+  cursor: pointer;
+
+  z-index: 3;
+
+  overflow: hidden;
+}
+
+.confirm-button::before {
+  content: '';
+
+  position: absolute;
+  inset: 3px;
+
+  background: #ebb456;
+  border-radius: 12px;
+
+  z-index: 0;
+}
+
+.confirm-button span {
   position: relative;
-  width: 100%;
+  z-index: 2;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+/* =========================================================
+   Screen 2: Fortune Cookie Inspector
+   Figma canvas: 1920 × 1080
+   ========================================================= */
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.inspector-card {
+  position: relative;
+
+  width: 1920px;
+  height: 1080px;
+
+  box-sizing: border-box;
+
+  background: #191919;
+}
+
+/* =========================================================
+   Figma: Rectangle 54
+   ========================================================= */
+
+.inspector-card::before {
+  content: '';
+
+  position: absolute;
+
+  width: 1605px;
+  height: 950px;
+
+  left: 158px;
+  top: 72px;
+
+  box-sizing: border-box;
+
+  background: #fffdf5;
+
+  border: 10px solid #df9f31;
+
+  box-shadow:
+    0px 5px 15px 5px rgba(0, 0, 0, 0.15);
+
+  border-radius: 40px;
+}
+
+/* =========================================================
+   Figma: FCI
+   ========================================================= */
+
+.inspector-title {
+  position: absolute;
+
+  width: 65px;
+  height: 50px;
+
+  left: 275px;
+  top: 138px;
+
+  margin: 0;
+
+  color: #323232;
+
+  font-family: 'STIX Two Text', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 50px;
+
+  z-index: 1;
+}
+
+/* =========================================================
+   Figma: Paragraphs
+   ========================================================= */
+
+.inspector-text {
+  position: absolute;
+
+  left: 275px;
+
+  width: 1370px;
+
+  margin: 0;
+
+  color: #1e1e1e;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 150%;
+  letter-spacing: -0.011em;
+
+  z-index: 1;
+}
+
+.inspector-text-first {
+  top: 221px;
+}
+
+.inspector-text-second {
+  left: 276px;
+  top: 351.58px;
+}
+
+/* =========================================================
+   Figma: Rectangle 59
+   Next button
+   ========================================================= */
+
+.next-button {
+  position: absolute;
+
+  width: 285px;
+  height: 92px;
+
+  left: 1392px;
+  top: 857px;
+
+  box-sizing: border-box;
+
+  background: #c67e02;
+
+  border: 3px solid #df9f31;
+  border-radius: 15px;
+
+  color: #ffffff;
+
+  font-family: 'Mulish', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  z-index: 1;
+}
+
+.next-button::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 3px;
+
+  background: #ebb456;
+
+  border-radius: 12px;
+}
+
+.next-button::after {
+  content: '';
+
+  position: absolute;
+
+  width: 90px;
+  height: 100%;
+
+  left: -58px;
+  top: 0;
+
+  background: rgba(244, 235, 152, 0.6);
+
+  filter: blur(2.5px);
+
+  transform: skewX(-18deg);
+
+  pointer-events: none;
+}
+
+.next-button span {
+  position: relative;
+  z-index: 2;
+}
+
+.next-button:hover {
+  filter: brightness(1.03);
+}
+
+.next-button:active {
+  transform: translateY(1px);
+}
+
+.next-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
 }
